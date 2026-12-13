@@ -1,0 +1,18 @@
+import { computeKundali, computeMatch } from '../src/engine/index.js';
+const t0 = performance.now();
+const k = computeKundali({ name: 'T', gender: 'male', date: '1990-08-15', time: '10:30', tz: 5.5, lat: 28.6139, lon: 77.209 }, { now: Date.UTC(2026, 10, 20) });
+console.log('ms', (performance.now() - t0).toFixed(0), 'KB', (JSON.stringify(k).length / 1024).toFixed(0));
+const ist = (ms) => new Date(ms + 5.5 * 3600000).toISOString().slice(0, 10);
+console.log('DEPTH', k.gochar.depth.map((d) => `${d.id}:${d.net}${d.vedha ? ' vedha@' + d.vedha.house + ' by ' + d.vedha.by.join(',') : ''}${d.kakshya ? ' K' + d.kakshya.index + d.kakshya.lord + (d.kakshya.bindu ? '+' : '-') : ''}`).join(' | '));
+console.log('HITS', k.gochar.hits.length, k.gochar.hits.slice(0, 8).map((h) => `${ist(h.at)} ${h.planet}>${h.point}${h.retro ? 'R' : ''}`).join(' | '));
+console.log('SHUBH', k.gochar.shubh.slice(0, 10).map((d) => `${ist(d.t).slice(5)} ${d.nakshatra.slice(0, 5)} ${d.tara} cb${d.chandra} ${d.rating}`).join(' | '));
+console.log('TODAY', k.gochar.today && `${k.gochar.today.tithi.paksha} ${k.gochar.today.tithi.name} | ${k.gochar.today.nakshatra.name} | ${k.gochar.today.vara.en} | ${k.gochar.today.masa && k.gochar.today.masa.amanta}`);
+console.log('ARGALA H1', JSON.stringify(k.jaimini.argala[0]));
+console.log('RDRISHTI', k.jaimini.rashiDrishti.map((r) => r.house + ':' + r.aspectedBy.join('')).join(' '));
+console.log('BHAVABALA', k.bhavaBala.map((b) => `H${b.house} ${b.rupas.toFixed(2)} (${b.kind}, dig ${b.dig}, dr ${b.drishti.toFixed(0)}) #${b.rank}`).join(' | '));
+console.log('DRISHTI Sa->', JSON.stringify(Object.fromEntries(Object.entries(k.drishtiMatrix.Sa).map(([a, b]) => [a, +b.toFixed(1)]))));
+console.log('CHHIDRA', k.dasha.chhidra.map((c) => `${c.from}>${c.to} ${ist(c.at)} chhidra ${c.chhidra.lord} ${ist(c.chhidra.s)}`).join(' | '));
+console.log('PATYAYINI', k.varshphal.patyayini.map((p) => `${p.id} ${p.days.toFixed(0)}d`).join(' '), 'sum', k.varshphal.patyayini.reduce((a, p) => a + p.days, 0).toFixed(1));
+k.vargaAnalysis.forEach((s) => { console.log('VA', s.title, s.score, s.rating); s.points.forEach((p) => console.log('   ', p.tone, p.text)); });
+const m = computeMatch({ name: 'A', date: '1990-08-15', time: '10:30', tz: 5.5, lat: 28.61, lon: 77.2 }, { name: 'B', date: '1993-02-11', time: '18:45', tz: 5.5, lat: 19.07, lon: 72.88 }, { now: Date.UTC(2026, 10, 20) });
+console.log('PORUTHAM', m.porutham.score, m.porutham.verdict.label, m.porutham.items.map((x) => x.name + ':' + x.ok).join(' | '));

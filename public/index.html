@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kundali Pro — Vedic Janam Kundali</title>
+<meta name="description" content="Kundali Pro: complete Vedic birth chart (Janam Kundali) with Lagna & 16 divisional charts, Panchang, Vimshottari & Yogini Dasha, Mangal / Kaal Sarp / Sade Sati / Pitra dosha, yogas, Ashtakavarga, Shadbala, remedies and Guna Milan.">
+<meta name="theme-color" content="#572537">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Marcellus&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/enhancements.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+<link rel="stylesheet" href="/css/landing.css">
+<script>document.documentElement.classList.add('has-js');try{var t=localStorage.getItem('kp.theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#mainForm">Skip to birth details</a>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Kundali Pro home">
+    <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--maroon)"/><path d="M32 8 56 32 32 56 8 32Z M8 8h48v48H8z M8 8l48 48 M56 8 8 56" fill="none" stroke="var(--gold)" stroke-width="2.4"/><circle cx="32" cy="32" r="4.5" fill="var(--gold)"/></svg>
+    <span>Kundali <b>Pro</b></span>
+  </a>
+  <div class="tools">
+    <div class="app-menu-wrap"><button id="menuBtn" class="iconbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="appMenu" title="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button><div id="appMenu" class="app-menu notr" hidden><nav class="topnav" aria-label="Sections of the site"><a href="#/" data-view="home"><span class="am-ic" aria-hidden="true">🪔</span><span><b><span class="l-en">Janam Kundali</span><span class="l-hi">जन्म कुंडली</span></b><small><span class="l-en">Create or open a birth chart</span><span class="l-hi">जन्म कुंडली बनाएँ या खोलें</span></small></span></a><a href="#/milan" data-view="milan"><span class="am-ic" aria-hidden="true">💞</span><span><b><span class="l-en">Kundali Milan</span><span class="l-hi">कुंडली मिलान</span></b><small><span class="l-en">Match two charts — 36 gunas + Porutham</span><span class="l-hi">दो कुंडलियों का मिलान — 36 गुण + पोरुत्तम</span></small></span></a><a href="#/api" data-view="api"><span class="am-ic" aria-hidden="true">⌘</span><span><b><span class="l-en">Developer API</span><span class="l-hi">डेवलपर API</span></b><small><span class="l-en">JSON endpoints, docs and examples</span><span class="l-hi">JSON एंडपॉइंट, दस्तावेज़ और उदाहरण</span></small></span></a></nav></div></div>
+    <label class="sr" for="styleSel">Chart style</label>
+    <select id="styleSel" title="Chart style"><option value="north">North Indian</option><option value="south">South Indian</option></select>
+    <button id="langBtn" class="iconbtn" title="Toggle Hindi / English labels">हिं</button>
+    <button id="themeBtn" class="iconbtn" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="orbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4b860"/><stop offset="1" stop-color="#d9480f"/></linearGradient></defs>
+        <circle cx="200" cy="200" r="190" fill="none" stroke="url(#orbG)" stroke-opacity=".35"/><circle cx="200" cy="200" r="150" fill="none" stroke="url(#orbG)" stroke-opacity=".22" stroke-dasharray="2 7"/>
+        <circle cx="200" cy="200" r="110" fill="none" stroke="url(#orbG)" stroke-opacity=".3"/><path d="M200 10 390 200 200 390 10 200Z M66 66h268v268H66z" fill="none" stroke="url(#orbG)" stroke-opacity=".18"/>
+        <g font-size="18" fill="#f4b860" fill-opacity=".75" text-anchor="middle" font-family="Segoe UI Symbol,Noto Sans Symbols,sans-serif"><text x="200.0" y="36.0">♈&#xFE0E;</text><text x="285.0" y="58.8">♉&#xFE0E;</text><text x="347.2" y="121.0">♊&#xFE0E;</text><text x="370.0" y="206.0">♋&#xFE0E;</text><text x="347.2" y="291.0">♌&#xFE0E;</text><text x="285.0" y="353.2">♍&#xFE0E;</text><text x="200.0" y="376.0">♎&#xFE0E;</text><text x="115.0" y="353.2">♏&#xFE0E;</text><text x="52.8" y="291.0">♐&#xFE0E;</text><text x="30.0" y="206.0">♑&#xFE0E;</text><text x="52.8" y="121.0">♒&#xFE0E;</text><text x="115.0" y="58.8">♓&#xFE0E;</text></g>
+        <circle cx="200" cy="10" r="5" fill="#f4b860"/><circle cx="350" cy="200" r="4" fill="#ff8a3d"/><circle cx="90" cy="310" r="3.5" fill="#e9bf7d"/></svg></div>
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>ॐ · <span class="l-en">Vedic Jyotish · Parashari · KP · Lal Kitab</span><span class="l-hi">वैदिक ज्योतिष · पराशरी · केपी · लाल किताब</span></p>
+      <h1 class="split"><span class="l-en">Your Kundali,<br><em class="grad">beautifully explained.</em></span><span class="l-hi">आपकी कुंडली,<br><em class="grad">आसान भाषा में।</em></span></h1>
+      <p class="lede" data-reveal><span class="l-en">Charts, dashas, doshas, Pitra dosh, Varshphal and festivals — computed precisely in your browser, with a plain-language guide under every section.</span><span class="l-hi">कुंडली, दशा, दोष, पितृ दोष, वर्षफल और त्योहार — आपके ब्राउज़र में सटीक गणना, हर अनुभाग के नीचे आसान भाषा में व्याख्या।</span></p>
+      <div class="hero-cta" data-reveal><button type="button" class="btn glow" data-act="start"><span class="l-en">Create my Kundali</span><span class="l-hi">मेरी कुंडली बनाएँ</span> <span aria-hidden="true">→</span></button><button type="button" class="btn ghost" data-act="sample"><span class="l-en">See a sample</span><span class="l-hi">नमूना देखें</span></button></div>
+      <ul class="hero-trust" data-reveal><li>✦ <span class="l-en">16 divisional charts</span><span class="l-hi">16 वर्ग कुंडलियाँ</span></li><li>✦ <span class="l-en">English & हिंदी</span><span class="l-hi">हिंदी व English</span></li><li>✦ <span class="l-en">Private — computed on your device</span><span class="l-hi">निजी — आपके डिवाइस पर गणना</span></li></ul>
+      <ul class="feat">
+        <li>North & South Indian charts</li><li>D1 → D60 Shodashavarga</li><li>Dosha with cancellations</li><li>Dasha up to Pratyantar</li><li>Varshphal & monthly forecast</li><li>Marriage, career & life report</li><li>Guna Milan (36) + 10 Porutham</li><li>KP · Lal Kitab · Jaimini</li><li>Birth chart computed locally</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-card glass"><div class="hv-top"><i></i><i></i><i></i><b><span class="l-en">Janam Kundali · D1</span><span class="l-hi">जन्म कुंडली · D1</span></b></div><svg class="hv-chart" viewBox="0 0 220 220"><rect x="10" y="10" width="200" height="200" rx="8"/><path d="M10 10 210 210M210 10 10 210M110 10 210 110 110 210 10 110Z"/><g class="hv-num"><text x="110" y="100">6</text><text x="60" y="52">7</text><text x="36" y="76">8</text><text x="96" y="114">9</text><text x="36" y="148">10</text><text x="60" y="172">11</text><text x="110" y="128">12</text><text x="160" y="172">1</text><text x="184" y="148">2</text><text x="124" y="114">3</text><text x="184" y="76">4</text><text x="160" y="52">5</text></g><g class="hv-pl"><text x="110" y="62">☉ ♀</text><text x="166" y="34">☿</text><text x="58" y="114">♄</text><text x="168" y="196">☽</text><text x="44" y="186">☊</text><text x="110" y="168">♃</text><text x="184" y="114">♂</text></g></svg><div class="hv-row"><span><span class="l-en">Lagna</span><span class="l-hi">लग्न</span><b>Virgo 28°42′</b></span><span><span class="l-en">Dasha</span><span class="l-hi">दशा</span><b>Ju – Ve</b></span></div><div class="hv-bar"><i></i></div></div>
+      <div class="float-chips" aria-hidden="true"><span class="fchip c1">☉ <span class="l-en">Lagna</span><span class="l-hi">लग्न</span> <b>Virgo</b></span><span class="fchip c2">☽ <span class="l-en">Rashi</span><span class="l-hi">राशि</span> <b>Taurus</b></span><span class="fchip c3">✶ <span class="l-en">Nakshatra</span><span class="l-hi">नक्षत्र</span> <b>Rohini</b></span><span class="fchip c4">⧗ <span class="l-en">Dasha</span><span class="l-hi">दशा</span> <b>Ju / Ve</b></span></div>
+    </div>
+  </section>
+
+
+  <div id="landing" class="notr">
+    <div class="l-marquee" aria-hidden="true"><div class="lm-track"><span>✦ Lagna · लग्न</span><span>✦ Navamsha D9</span><span>✦ Vimshottari Dasha</span><span>✦ Sade Sati</span><span>✦ Kaal Sarp</span><span>✦ Pitra Dosh</span><span>✦ Ashtakavarga</span><span>✦ Shadbala</span><span>✦ KP Sub-lords</span><span>✦ Lal Kitab</span><span>✦ Jaimini Karakas</span><span>✦ Varshphal</span><span>✦ Rashifal</span><span>✦ Ekadashi</span><span>✦ Guna Milan</span><span>✦ Panchang</span><span>✦ Lagna · लग्न</span><span>✦ Navamsha D9</span><span>✦ Vimshottari Dasha</span><span>✦ Sade Sati</span><span>✦ Kaal Sarp</span><span>✦ Pitra Dosh</span><span>✦ Ashtakavarga</span><span>✦ Shadbala</span><span>✦ KP Sub-lords</span><span>✦ Lal Kitab</span><span>✦ Jaimini Karakas</span><span>✦ Varshphal</span><span>✦ Rashifal</span><span>✦ Ekadashi</span><span>✦ Guna Milan</span><span>✦ Panchang</span></div></div>
+
+    <section class="l-sec" id="l-features">
+      <p class="eyebrow" data-reveal><span class="l-en">Everything in one kundali</span><span class="l-hi">एक कुंडली में सब कुछ</span></p>
+      <h2 class="l-h2 split"><span class="l-en">Built to be accurate — and easy to understand.</span><span class="l-hi">सटीक भी — और समझने में आसान भी।</span></h2>
+      <div class="lf-grid"><article class="lf-card" data-reveal style="--d:0"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.6"/><path d="m3 3 18 18M21 3 3 21M12 3l9 9-9 9-9-9z"/></svg></span><h3><span class="l-en">Every chart</span><span class="l-hi">हर कुंडली</span></h3><p><span class="l-en">North & South Indian, D1–D60, Graha Chakra and Sudarshan — click any chart to zoom.</span><span class="l-hi">उत्तर व दक्षिण भारतीय, D1–D60, ग्रह चक्र और सुदर्शन — किसी भी कुंडली को बड़ा करें।</span></p></article><article class="lf-card" data-reveal style="--d:1"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12M6 21.5h12M7 2.5c0 5 10 5.6 10 9.5s-10 4.5-10 9.5M17 2.5c0 5-10 5.6-10 9.5s10 4.5 10 9.5"/></svg></span><h3><span class="l-en">Dasha timing</span><span class="l-hi">दशा समय</span></h3><p><span class="l-en">Vimshottari to Prana, Yogini, Ashtottari and Chara — with what to do and avoid.</span><span class="l-hi">विंशोत्तरी से प्राण, योगिनी, अष्टोत्तरी और चर — क्या करें, क्या न करें सहित।</span></p></article><article class="lf-card" data-reveal style="--d:2"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.4v6c0 4.8 3.2 8.8 7.5 10.1 4.3-1.3 7.5-5.3 7.5-10.1v-6z"/><path d="M12 8v4.4M12 16h.01"/></svg></span><h3><span class="l-en">Doshas, honestly</span><span class="l-hi">दोष, ईमानदारी से</span></h3><p><span class="l-en">Mangal, Kaal Sarp, Sade Sati and more with cancellations — findings without fear.</span><span class="l-hi">मंगल, काल सर्प, साढ़ेसाती आदि भंग सहित — बिना डर के निष्कर्ष।</span></p></article><article class="lf-card" data-reveal style="--d:3"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14h17a8.5 7 0 0 1-17 0z"/><path d="M12 3.2c1.9 2.1 2.5 3.5 2.5 4.8a2.5 2.5 0 0 1-5 0c0-1.3.6-2.7 2.5-4.8z"/></svg></span><h3><span class="l-en">Pitra Dosh</span><span class="l-hi">पितृ दोष</span></h3><p><span class="l-en">Factors, protection, timing, remedies and computed Pitru Paksha dates.</span><span class="l-hi">कारण, रक्षा, समय, उपाय और गणना की गई पितृ पक्ष तिथियाँ।</span></p></article><article class="lf-card" data-reveal style="--d:4"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m12 12.6.9 1.9 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><h3><span class="l-en">This year</span><span class="l-hi">इस साल</span></h3><p><span class="l-en">Varshphal month by month, transits, Rashifal for all 12 signs.</span><span class="l-hi">महीने-दर-महीने वर्षफल, गोचर और सभी 12 राशियों का राशिफल।</span></p></article><article class="lf-card" data-reveal style="--d:5"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m8.8 15.2 2.1 2.1 4.3-4.3"/></svg></span><h3><span class="l-en">Festivals & vrat</span><span class="l-hi">त्योहार व व्रत</span></h3><p><span class="l-en">Diwali, Holi, Navratri, named Ekadashis — computed for any year.</span><span class="l-hi">दिवाली, होली, नवरात्रि, नामयुक्त एकादशी — किसी भी वर्ष के लिए गणना।</span></p></article><article class="lf-card" data-reveal style="--d:6"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h3><span class="l-en">Kundali Milan</span><span class="l-hi">कुंडली मिलान</span></h3><p><span class="l-en">36-guna Ashtakoota plus the South Indian 10 Porutham.</span><span class="l-hi">36 गुण अष्टकूट और दक्षिण भारतीय 10 पोरुत्तम।</span></p><a class="lf-link" href="#/milan"><span class="l-en">Open Kundali Milan →</span><span class="l-hi">कुंडली मिलान खोलें →</span></a></article><article class="lf-card" data-reveal style="--d:7"><span class="lf-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3v6h6M8.5 13.5h7M8.5 17h4.5"/></svg></span><h3><span class="l-en">Signature report</span><span class="l-hi">विशेष रिपोर्ट</span></h3><p><span class="l-en">Beautiful PDF / HTML in English or Hindi — pick the sections, share a link.</span><span class="l-hi">अंग्रेज़ी या हिंदी में सुंदर पीडीएफ/एचटीएमएल — अनुभाग चुनें, लिंक साझा करें।</span></p></article></div>
+    </section>
+
+    <section class="l-sec l-tour" id="l-tour">
+      <div class="tour-sticky"><div class="tour-visual glass" data-step="0">
+        <div class="tv-p tv-p0"><div class="tv-form"><span><span class="l-en">Name</span><span class="l-hi">नाम</span><i>Aarav Sharma</i></span><span><span class="l-en">Date</span><span class="l-hi">तिथि</span><i>15 Aug 1990</i></span><span><span class="l-en">Time</span><span class="l-hi">समय</span><i>10:30</i></span><span><span class="l-en">Place</span><span class="l-hi">स्थान</span><i>New Delhi</i></span><b class="tv-btn"><span class="l-en">Generate Kundali</span><span class="l-hi">कुंडली बनाएँ</span></b></div></div>
+        <div class="tv-p tv-p1"><svg viewBox="0 0 200 200" class="tv-chart"><rect x="8" y="8" width="184" height="184" rx="6"/><path d="M8 8 192 192M192 8 8 192M100 8 192 100 100 192 8 100Z"/>
+  <g class="tv-pl"><text x="100" y="56">☉ ♀</text><text x="150" y="40">☿</text><text x="56" y="104">♄</text><text x="152" y="152">☽</text><text x="40" y="160">☊</text><text x="100" y="150">♃</text></g></svg></div>
+        <div class="tv-p tv-p2"><div class="tv-xp"><b>ⓘ <span class="l-en">What does this mean?</span><span class="l-hi">इसका क्या अर्थ है?</span></b><i></i><i></i><i class="s"></i><em><span class="l-en">In your chart</span><span class="l-hi">आपकी कुंडली में</span></em><i></i><i class="s"></i></div></div>
+        <div class="tv-p tv-p3"><div class="tv-dasha"><span style="--w:9%;--c:#868e96">Ketu</span><span style="--w:24%;--c:#d6336c">Venus</span><span style="--w:8%;--c:#e8590c">Sun</span><span style="--w:13%;--c:#4dabf7">Moon</span><span style="--w:9%;--c:#e03131">Mars</span><span style="--w:22%;--c:#7048e8">Rahu</span><span style="--w:15%;--c:#f4b860">Jupiter</span></div><div class="tv-now"><span class="l-en">Now: Jupiter – Venus</span><span class="l-hi">अभी: गुरु – शुक्र</span></div></div>
+        <div class="tv-p tv-p4"><div class="tv-pages"><span></span><span></span><span></span></div></div>
+      </div></div>
+      <div class="tour-steps"><p class="eyebrow" data-reveal><span class="l-en">How it works</span><span class="l-hi">कैसे काम करता है</span></p><h2 class="l-h2 split"><span class="l-en">From birth details to clarity in five steps.</span><span class="l-hi">जन्म विवरण से स्पष्टता तक, पाँच चरणों में।</span></h2><article class="tour-step" data-step="0"><span class="ts-n">01</span><h3><span class="l-en">Enter birth details</span><span class="l-hi">जन्म विवरण भरें</span></h3><p><span class="l-en">Date, time and place. Everything is calculated locally — your details never leave the browser unless you share.</span><span class="l-hi">तिथि, समय और स्थान। सब कुछ आपके डिवाइस पर गणना होता है — साझा किए बिना विवरण कहीं नहीं जाता।</span></p></article><article class="tour-step" data-step="1"><span class="ts-n">02</span><h3><span class="l-en">See your chart</span><span class="l-hi">अपनी कुंडली देखें</span></h3><p><span class="l-en">Lagna, planets, nakshatras and 16 divisional charts in North or South Indian style.</span><span class="l-hi">लग्न, ग्रह, नक्षत्र और 16 वर्ग कुंडलियाँ — उत्तर या दक्षिण भारतीय शैली में।</span></p></article><article class="tour-step" data-step="2"><span class="ts-n">03</span><h3><span class="l-en">Understand every part</span><span class="l-hi">हर हिस्सा समझें</span></h3><p><span class="l-en">Each table has a “What does this mean?” guide with lines written for your chart.</span><span class="l-hi">हर तालिका के साथ “इसका क्या अर्थ है?” — आपकी कुंडली के लिए लिखी पंक्तियों सहित।</span></p></article><article class="tour-step" data-step="3"><span class="ts-n">04</span><h3><span class="l-en">Know the timing</span><span class="l-hi">समय जानें</span></h3><p><span class="l-en">Running dasha, transits, Sade Sati, Varshphal and the good days ahead.</span><span class="l-hi">चल रही दशा, गोचर, साढ़ेसाती, वर्षफल और आगे के शुभ दिन।</span></p></article><article class="tour-step" data-step="4"><span class="ts-n">05</span><h3><span class="l-en">Keep & share</span><span class="l-hi">सहेजें व साझा करें</span></h3><p><span class="l-en">Export a signature report in English or Hindi, or share a private link.</span><span class="l-hi">अंग्रेज़ी या हिंदी में विशेष रिपोर्ट निकालें या निजी लिंक साझा करें।</span></p></article></div>
+    </section>
+
+    <section class="l-sec l-fan-sec" id="l-systems">
+      <p class="eyebrow" data-reveal><span class="l-en">Every chart, every system</span><span class="l-hi">हर कुंडली, हर पद्धति</span></p>
+      <h2 class="l-h2 split"><span class="l-en">Parashari, KP, Jaimini and Lal Kitab — side by side.</span><span class="l-hi">पराशरी, केपी, जैमिनी और लाल किताब — एक साथ।</span></h2>
+      <div class="fan" aria-hidden="true"><div class="fan-card" style="--i:0;--n:7"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="4"/><path d="M6 6 94 94M94 6 6 94M50 6 94 50 50 94 6 50Z"/></svg><b>D1 · Rashi</b></div><div class="fan-card" style="--i:1;--n:7"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="4"/><path d="M6 6 94 94M94 6 6 94M50 6 94 50 50 94 6 50Z"/></svg><b>D9 · Navamsha</b></div><div class="fan-card" style="--i:2;--n:7"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="4"/><path d="M6 6 94 94M94 6 6 94M50 6 94 50 50 94 6 50Z"/></svg><b>D10 · Dashamsha</b></div><div class="fan-card" style="--i:3;--n:7"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="4"/><path d="M6 6 94 94M94 6 6 94M50 6 94 50 50 94 6 50Z"/></svg><b>Graha Chakra</b></div><div class="fan-card" style="--i:4;--n:7"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="4"/><path d="M6 6 94 94M94 6 6 94M50 6 94 50 50 94 6 50Z"/></svg><b>KP · Cusps</b></div><div class="fan-card" style="--i:5;--n:7"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="4"/><path d="M6 6 94 94M94 6 6 94M50 6 94 50 50 94 6 50Z"/></svg><b>Lal Kitab</b></div><div class="fan-card" style="--i:6;--n:7"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="4"/><path d="M6 6 94 94M94 6 6 94M50 6 94 50 50 94 6 50Z"/></svg><b>Jaimini</b></div></div>
+    </section>
+
+    <section class="l-sec l-stats"><div class="ls-stat" data-reveal style="--d:0"><b data-count="16" data-suffix="">16</b><span><span class="l-en">Divisional charts</span><span class="l-hi">वर्ग कुंडलियाँ</span></span></div><div class="ls-stat" data-reveal style="--d:1"><b data-count="30" data-suffix="+">30+</b><span><span class="l-en">Yogas checked</span><span class="l-hi">योगों की जाँच</span></span></div><div class="ls-stat" data-reveal style="--d:2"><b data-count="12" data-suffix="">12</b><span><span class="l-en">Doshas analysed</span><span class="l-hi">दोषों का विश्लेषण</span></span></div><div class="ls-stat" data-reveal style="--d:3"><b data-count="92" data-suffix="">92</b><span><span class="l-en">Plain-language guides</span><span class="l-hi">आसान व्याख्याएँ</span></span></div><div class="ls-stat" data-reveal style="--d:4"><b data-count="100" data-suffix="%">100%</b><span><span class="l-en">Computed on your device</span><span class="l-hi">आपके डिवाइस पर गणना</span></span></div></section>
+
+  </div>
+
+  <section id="begin" class="begin" aria-labelledby="beginTitle">
+    <div class="begin-head">
+      <h2 id="beginTitle" class="l-h2"><span class="l-en">Your sky, at the moment you arrived.</span><span class="l-hi">आपके जन्म के क्षण का आकाश।</span></h2>
+      <p class="lede"><span class="l-en">Create your kundali in under a minute — free, private and in your language.</span><span class="l-hi">एक मिनट से कम में अपनी कुंडली बनाएँ — मुफ़्त, निजी और आपकी भाषा में।</span></p>
+      <button type="button" class="btn glow big begin-cta" data-act="open" aria-controls="beginBody" aria-expanded="false"><span class="l-en">Begin with my birth details</span><span class="l-hi">अपने जन्म विवरण से शुरू करें</span> <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="begin-body" id="beginBody"><div class="begin-inner">
+  <div class="card formcard">
+    <div class="mode-switch notr" role="tablist" aria-label="Choose what to create">
+      <button type="button" role="tab" data-mode="janam" aria-selected="true"><span aria-hidden="true">🪔</span><span><b><span class="l-en">Janam Kundali</span><span class="l-hi">जन्म कुंडली</span></b><small><span class="l-en">One person · full birth chart</span><span class="l-hi">एक व्यक्ति · पूरी कुंडली</span></small></span></button>
+      <button type="button" role="tab" data-mode="milan" aria-selected="false"><span aria-hidden="true">💞</span><span><b><span class="l-en">Kundali Milan</span><span class="l-hi">कुंडली मिलान</span></b><small><span class="l-en">Two people · matching</span><span class="l-hi">दो व्यक्ति · मिलान</span></small></span></button>
+    </div>
+    <div class="mode-pane" data-pane="janam">
+    <h2>Create Kundali <span class="hi">कुंडली बनाएँ</span></h2>
+    <div id="mainForm"></div>
+    <div class="formbtns"><button id="btnGen" class="btn big" type="button"><span>Generate Kundali</span></button><button id="btnSample" class="btn ghost" type="button">Try a sample</button><button id="btnNow" class="btn ghost" type="button" title="Chart for this moment at the selected place (horary / Prashna)">Prashna (now)</button></div>
+    <label class="remember"><input type="checkbox" id="rememberProfile" checked> Remember this profile on this device</label><p class="small muted">Birth charts are computed in your browser. City search uses a server; Hindi translation may send report text. Shared links include birth details.</p>
+    <div id="profiles" class="profiles"></div>
+    </div>
+    <div class="mode-pane" data-pane="milan" hidden>
+      <p class="muted small mode-intro"><span class="l-en">Ashtakoota Guna Milan (36 points) with Nadi/Bhakoot cancellation checks, Manglik comparison and the South Indian 10 Porutham.</span><span class="l-hi">अष्टकूट गुण मिलान (36 अंक) — नाड़ी/भकूट दोष भंग, मांगलिक तुलना और दक्षिण भारतीय 10 पोरुत्तम सहित।</span></p>
+      <div class="grid two milan-forms"><div class="card" id="boyForm"></div><div class="card" id="girlForm"></div></div>
+      <div class="formbtns"><button id="btnMatch" class="btn big" type="button">Match Kundalis</button></div>
+    </div>
+  </div>
+  <div id="matchResult"></div>
+    </div></div>
+  </section>
+
+  <section id="result" hidden></section>
+
+  <section id="milan" hidden></section>
+
+  <section id="api" class="notr" hidden>
+    <div class="card api-hero">
+      <div>
+        <p class="eyebrow">Developer API · v1</p>
+        <h2>Kundali Pro API</h2>
+        <p class="muted">The same astronomical engine that powers this site, as a JSON API on Cloudflare's global edge. No API key, CORS enabled for every origin, UTF-8 JSON in and out.</p>
+      </div>
+      <dl class="api-meta">
+        <div class="wide"><span><dt>Base URL</dt><dd><code data-origin>https://kundali-pro.arvind00.workers.dev</code></dd></span></div>
+        <div><dt>Format</dt><dd>JSON · UTF-8</dd></div>
+        <div><dt>Auth</dt><dd>None required</dd></div>
+        <div><dt>CORS</dt><dd>Any origin (*)</dd></div>
+        <div><dt>Engine</dt><dd>Astronomy Engine · Lahiri</dd></div>
+      </dl>
+    </div>
+
+    <div class="api-layout">
+      <nav class="card api-toc" aria-label="API endpoints">
+        <p>Endpoints</p>
+        <a href="#ep-kundali"><span class="method get">GET</span><code>/kundali</code></a>
+        <a href="#ep-match"><span class="method post">POST</span><code>/match</code></a>
+        <a href="#ep-geo"><span class="method get">GET</span><code>/geo</code></a>
+        <a href="#ep-health"><span class="method get">GET</span><code>/health</code></a>
+        <a href="#ep-errors"><span class="method err">ERR</span><code>Errors</code></a>
+      </nav>
+
+      <div class="api-main">
+        <article class="card ep" id="ep-kundali">
+          <div class="ep-head"><span class="method get">GET</span><code class="path">/api/kundali</code><span class="ep-note">Also accepts POST with a JSON body</span></div>
+          <p>A complete Vedic birth chart: lagna, planets, 16 divisional charts, houses, panchang, dashas, ashtakavarga, shadbala, yogas, doshas, Jaimini, KP, transits, a life report and Varshphal.</p>
+          <div class="ptable-wrap"><table class="ptable">
+            <thead><tr><th>Parameter</th><th>Type</th><th></th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>date</code></td><td>string</td><td><span class="req">required</span></td><td>Birth date, <code>YYYY-MM-DD</code></td></tr>
+              <tr><td><code>time</code></td><td>string</td><td><span class="req">required</span></td><td>Local birth time, <code>HH:MM</code> or <code>HH:MM:SS</code></td></tr>
+              <tr><td><code>lat</code>, <code>lon</code></td><td>number</td><td><span class="req">required</span></td><td>Birth place coordinates in decimal degrees (north / east positive)</td></tr>
+              <tr><td><code>timezone</code></td><td>string</td><td><span class="req">one of</span></td><td>IANA zone such as <code>Asia/Kolkata</code>; historical offsets and DST are applied automatically</td></tr>
+              <tr><td><code>tz</code></td><td>number</td><td><span class="req">one of</span></td><td>Fixed UTC offset in hours, e.g. <code>5.5</code></td></tr>
+              <tr><td><code>name</code>, <code>place</code></td><td>string</td><td><span class="opt">optional</span></td><td>Echoed back in <code>input</code></td></tr>
+              <tr><td><code>gender</code></td><td>string</td><td><span class="opt">optional</span></td><td><code>male</code> | <code>female</code> — used for marriage indicators</td></tr>
+              <tr><td><code>ayanamsa</code></td><td>string</td><td><span class="opt">optional</span></td><td><code>lahiri</code> (default) | <code>kp</code> | <code>raman</code></td></tr>
+              <tr><td><code>node</code></td><td>string</td><td><span class="opt">optional</span></td><td><code>mean</code> (default) | <code>true</code> Rahu/Ketu</td></tr>
+              <tr><td><code>sections</code></td><td>string</td><td><span class="opt">optional</span></td><td>Comma list of top-level keys to return — smaller and faster responses</td></tr>
+              <tr><td><code>age</code></td><td>integer</td><td><span class="opt">optional</span></td><td>Completed years; returns Varshphal for that year of life</td></tr>
+            </tbody>
+          </table></div>
+          <div class="codeblock"><div class="codeblock-head"><span>Request · cURL</span><button type="button" class="copybtn" data-copy>Copy</button></div><pre>curl "<span data-origin>https://kundali-pro.arvind00.workers.dev</span>/api/kundali?date=1990-08-15&amp;time=10:30&amp;lat=28.6139&amp;lon=77.209&amp;timezone=Asia/Kolkata&amp;sections=lagna,panchang"</pre></div>
+          <div class="codeblock"><div class="codeblock-head"><span>Response · 200 (trimmed)</span></div><pre>{
+  <span class="tk-k">"version"</span>: <span class="tk-s">"1.0.0"</span>,
+  <span class="tk-k">"input"</span>: { <span class="tk-k">"date"</span>: <span class="tk-s">"1990-08-15"</span>, <span class="tk-k">"time"</span>: <span class="tk-s">"10:30"</span>, <span class="tk-k">"tz"</span>: <span class="tk-n">5.5</span>, <span class="tk-k">"ayanamsa"</span>: <span class="tk-s">"lahiri"</span> },
+  <span class="tk-k">"meta"</span>: { <span class="tk-k">"ayanamsaName"</span>: <span class="tk-s">"Lahiri (Chitrapaksha)"</span>, <span class="tk-k">"ayanamsa"</span>: <span class="tk-n">23.726</span> },
+  <span class="tk-k">"lagna"</span>: { <span class="tk-k">"signName"</span>: <span class="tk-s">"Virgo"</span>, <span class="tk-k">"deg"</span>: <span class="tk-n">28.71</span>, <span class="tk-k">"nakName"</span>: <span class="tk-s">"Chitra"</span>, <span class="tk-k">"pada"</span>: <span class="tk-n">2</span> },
+  <span class="tk-k">"panchang"</span>: { <span class="tk-k">"tithi"</span>: { … }, <span class="tk-k">"nakshatra"</span>: { … }, <span class="tk-k">"yoga"</span>: { … } }
+}</pre></div>
+          <p class="small muted" style="margin:14px 0 0">Available <code>sections</code>:</p>
+          <div class="chips"><code>lagna</code><code>planets</code><code>vargas</code><code>houses</code><code>bhava</code><code>panchang</code><code>avakhada</code><code>dasha</code><code>ashtakavarga</code><code>shadbala</code><code>vimshopaka</code><code>relations</code><code>yogas</code><code>doshas</code><code>jaimini</code><code>kp</code><code>lalkitab</code><code>advanced</code><code>transit</code><code>gochar</code><code>remedies</code><code>lifeAreas</code><code>predictions</code><code>report</code><code>varshphal</code></div>
+          <div class="ep-foot"><a class="btn ghost" href="/api/kundali?date=1990-08-15&amp;time=10:30&amp;lat=28.6139&amp;lon=77.209&amp;timezone=Asia/Kolkata&amp;sections=lagna,panchang,avakhada" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span></a><span class="small muted">Full charts are ~300 KB; request only the sections you need.</span></div>
+        </article>
+
+        <article class="card ep" id="ep-match">
+          <div class="ep-head"><span class="method post">POST</span><code class="path">/api/match</code><span class="ep-note">Content-Type: application/json</span></div>
+          <p>Ashtakoota Guna Milan (36 points) with Nadi / Bhakoot cancellation checks, Manglik comparison and the South Indian 10-Porutham system. Each person takes the same fields as <code>/api/kundali</code>.</p>
+          <div class="codeblock"><div class="codeblock-head"><span>Request · cURL</span><button type="button" class="copybtn" data-copy>Copy</button></div><pre>curl -X POST "<span data-origin>https://kundali-pro.arvind00.workers.dev</span>/api/match" \
+  -H "Content-Type: application/json" \
+  -d '{
+    <span class="tk-k">"boy"</span>:  { <span class="tk-k">"date"</span>: <span class="tk-s">"1990-08-15"</span>, <span class="tk-k">"time"</span>: <span class="tk-s">"10:30"</span>, <span class="tk-k">"lat"</span>: <span class="tk-n">28.61</span>, <span class="tk-k">"lon"</span>: <span class="tk-n">77.21</span>, <span class="tk-k">"tz"</span>: <span class="tk-n">5.5</span> },
+    <span class="tk-k">"girl"</span>: { <span class="tk-k">"date"</span>: <span class="tk-s">"1992-03-10"</span>, <span class="tk-k">"time"</span>: <span class="tk-s">"06:15"</span>, <span class="tk-k">"lat"</span>: <span class="tk-n">19.07</span>, <span class="tk-k">"lon"</span>: <span class="tk-n">72.88</span>, <span class="tk-k">"tz"</span>: <span class="tk-n">5.5</span> }
+  }'</pre></div>
+          <div class="codeblock"><div class="codeblock-head"><span>Response · 200 (trimmed)</span></div><pre>{
+  <span class="tk-k">"total"</span>: <span class="tk-n">10</span>, <span class="tk-k">"max"</span>: <span class="tk-n">36</span>,
+  <span class="tk-k">"verdict"</span>: { <span class="tk-k">"label"</span>: <span class="tk-s">"…"</span>, <span class="tk-k">"tone"</span>: <span class="tk-s">"bad"</span>, <span class="tk-k">"text"</span>: <span class="tk-s">"…"</span> },
+  <span class="tk-k">"kootas"</span>: [ { <span class="tk-k">"key"</span>: <span class="tk-s">"varna"</span>, <span class="tk-k">"score"</span>: <span class="tk-n">0</span>, <span class="tk-k">"max"</span>: <span class="tk-n">1</span>, <span class="tk-k">"boy"</span>: <span class="tk-s">"Vaishya"</span>, <span class="tk-k">"girl"</span>: <span class="tk-s">"Kshatriya"</span> }, … ],
+  <span class="tk-k">"manglik"</span>: { <span class="tk-k">"ok"</span>: <span class="tk-n">true</span>, <span class="tk-k">"text"</span>: <span class="tk-s">"…"</span> },
+  <span class="tk-k">"porutham"</span>: { <span class="tk-k">"items"</span>: [ … ], <span class="tk-k">"score"</span>: <span class="tk-n">…</span>, <span class="tk-k">"max"</span>: <span class="tk-n">10</span> }
+}</pre></div>
+        </article>
+
+        <article class="card ep" id="ep-geo">
+          <div class="ep-head"><span class="method get">GET</span><code class="path">/api/geo?q=varanasi</code><span class="ep-note">Cached at the edge</span></div>
+          <p>Place search returning matching cities with latitude, longitude, country and IANA timezone — ready to feed into <code>/api/kundali</code>.</p>
+          <div class="codeblock"><div class="codeblock-head"><span>Request · cURL</span><button type="button" class="copybtn" data-copy>Copy</button></div><pre>curl "<span data-origin>https://kundali-pro.arvind00.workers.dev</span>/api/geo?q=varanasi"</pre></div>
+          <div class="codeblock"><div class="codeblock-head"><span>Response · 200 (trimmed)</span></div><pre>{ <span class="tk-k">"results"</span>: [ { <span class="tk-k">"name"</span>: <span class="tk-s">"Varanasi"</span>, <span class="tk-k">"admin1"</span>: <span class="tk-s">"Uttar Pradesh"</span>, <span class="tk-k">"country"</span>: <span class="tk-s">"India"</span>,
+                <span class="tk-k">"lat"</span>: <span class="tk-n">25.31668</span>, <span class="tk-k">"lon"</span>: <span class="tk-n">83.01041</span>, <span class="tk-k">"timezone"</span>: <span class="tk-s">"Asia/Kolkata"</span> }, … ] }</pre></div>
+        </article>
+
+        <article class="card ep" id="ep-health">
+          <div class="ep-head"><span class="method get">GET</span><code class="path">/api/health</code></div>
+          <p>Liveness probe for monitors and uptime checks.</p>
+          <div class="codeblock"><div class="codeblock-head"><span>Response · 200</span></div><pre>{ <span class="tk-k">"ok"</span>: <span class="tk-n">true</span>, <span class="tk-k">"service"</span>: <span class="tk-s">"kundali-pro"</span>, <span class="tk-k">"version"</span>: <span class="tk-s">"1.0.0"</span>, <span class="tk-k">"time"</span>: <span class="tk-s">"2026-11-21T02:40:33Z"</span> }</pre></div>
+        </article>
+
+        <article class="card ep" id="ep-errors">
+          <div class="ep-head"><h3>Errors</h3><span class="ep-note">Errors are JSON: <code>{ "error": "message" }</code></span></div>
+          <p>Validate inputs on your side to avoid round trips. Report sharing (<code>/api/reports</code>) is reserved for this website and is not a public endpoint.</p>
+          <div class="status-grid">
+            <div><b>400</b><span>Missing or invalid date, time, coordinates or timezone</span></div>
+            <div><b>404</b><span>Unknown endpoint — the response lists valid ones</span></div>
+            <div><b>405</b><span>Method not allowed for this endpoint</span></div>
+            <div><b>429</b><span>Too many requests — slow down and retry later</span></div>
+            <div><b>500</b><span>Unexpected engine error — please report it</span></div>
+            <div><b>502</b><span>An upstream service (geocoding) is unavailable</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-links"><a href="#/">Janam Kundali</a><a href="#/milan">Kundali Milan</a><a href="#/api">API</a><a href="#/" data-act="start">Create Kundali</a></p>
+  <p class="credit"><span class="credit-label">Crafted with care by</span><a class="tg-credit" href="https://t.me/N4pst3rX" target="_blank" rel="noopener noreferrer" aria-label="@N4pst3rX on Telegram"><span>@N4pst3rX</span></a></p>
+  <p><b>Kundali Pro</b> · Sidereal positions via <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (MIT) · Lahiri ayanamsa (IAU 1976 precession) · Rules per BPHS & classical texts.</p>
+  <p class="muted">Jyotish is a traditional system of belief and guidance. Use these readings for reflection, not as a substitute for medical, legal or financial advice.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"><button id="dlgClose" class="iconbtn dlgx" aria-label="Close">✕</button><div id="dlgBody"></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script type="module" src="/js/landing.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

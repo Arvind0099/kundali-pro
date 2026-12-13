@@ -1,0 +1,21 @@
+{
+  "name": "kundalipro",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/engine/index.js --bundle --format=esm --minify --outfile=public/js/engine.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/run.mjs"
+  },
+  "author": "Prashant Singh",
+  "license": "AGPL-3.0-only",
+  "description": "Vedic birth-chart (Janam Kundali) engine and web app on Cloudflare Workers",
+  "dependencies": {
+    "astronomy-engine": "^2.1.19"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "private": true
+}

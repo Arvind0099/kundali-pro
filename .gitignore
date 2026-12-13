@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+test/.out.mjs
+public/js/engine.js
+
+# generated QA artefacts and headless-browser profiles
+output/
+tmp/

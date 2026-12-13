@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { computeKundali } from '../src/engine/index.js';
+import { buildReport, REPORT_MARKER } from '../public/js/report.js';
+import { reports, boundedText, MAX_REPORT_BYTES } from '../src/reports.js';
+const fontData='data:font/ttf;base64,'+(await readFile('public/fonts/report-devanagari.ttf')).toString('base64');
+const input={name:'Demo Reader',date:'1990-08-15',time:'10:30',lat:28.6139,lon:77.209,tz:5.5,place:'New Delhi'};
+const k=computeKundali(input,{now:Date.UTC(2026,10,21)});
+const generated={};
+for(const lang of ['en','hi']){
+ const html=buildReport(k,{lang,fontData});generated[lang]=html;
+ assert.ok(html.includes(REPORT_MARKER));assert.ok(html.includes(`<html lang="${lang}">`));
+ assert.ok(!html.includes('undefined'));assert.ok(!html.includes('NaN'));assert.ok(!/<script|\sonclick=/i.test(html));
+ assert.ok(new TextEncoder().encode(html).length<MAX_REPORT_BYTES);
+ assert.ok(html.includes('data:font/ttf;base64,'));assert.ok(html.includes('https://t.me/N4pst3rX'));
+ const visible=html.replace(/<style[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ');
+ if(lang==='en')assert.ok(!/[\u0900-\u097f]/.test(visible),'English report contains Hindi text');
+ else assert.ok(!/\b(?:House|Planet|Current|Birth|Mahadasha|Retrograde|Exalted|None|Medium|Strength)\b/.test(visible),'Hindi report contains untranslated labels');
+ const hidden=buildReport(k,{lang,includeBirth:false,deep:false});assert.ok(!hidden.includes('New Delhi'));assert.ok(!hidden.includes('28.6139'));assert.ok(!hidden.includes('10:30'));
+}
+const hostile=structuredClone(k);hostile.input.name='</title><script>alert(1)</script>';hostile.input.place='<img onerror=alert(1)>';
+const escaped=buildReport(hostile);assert.ok(!escaped.includes('<script>'));assert.ok(escaped.includes('&lt;script&gt;'));
+assert.throws(()=>buildReport(k,{lang:'xx'}));assert.throws(()=>buildReport(k,{fontData:'url(https://evil.test/font)'}));
+const shared=buildReport(k,{lang:'en',fontUrl:'https://kundali.test/fonts/report-devanagari.ttf'});
+const body={content:shared,expiresIn:'1h',consent:true};
+assert.equal((await reports(new Request('https://kundali.test/api/reports',{method:'POST',headers:{Origin:'https://kundali.test','Content-Type':'application/json'},body:JSON.stringify({...body,content:generated.en})}),{},async()=>{throw new Error('must not upload');})).status,413,'Embedded-font report must be rejected before upload');
+const req=(b=body,origin='https://kundali.test')=>new Request('https://kundali.test/api/reports',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(b)});
+let calls=0;
+const upstream=async(url,init)=>{calls++;assert.equal(url,'https://pastebin.arvind.eu.org/api/pastes');assert.ok(['manual','follow'].includes(init.redirect),'Workers fetch only supports redirect follow/manual');const b=JSON.parse(init.body);assert.equal(b.language,'text');assert.ok(b.content.startsWith('KPZ1:'));assert.equal(b.expiresIn,'1h');return Response.json({id:'Ab12Cd34',url:'https://pastebin.arvind.eu.org/p/Ab12Cd34',expiresAt:'2026-11-21T12:00:00Z'});};
+let response=await reports(req(),{},upstream);assert.equal(response.status,201);assert.equal((await response.json()).url,'https://kundali.test/reports/Ab12Cd34');
+for(const [b,status] of [[{...body,consent:false},400],[{...body,expiresIn:'invalid'},400],[{...body,content:generated.en+'<script>alert(1)</script>'},400],[{...body,content:generated.en+'x'.repeat(MAX_REPORT_BYTES)},413]])assert.equal((await reports(req(b),{},upstream)).status,status);
+assert.equal((await reports(req(body,'https://evil.test'),{},upstream)).status,403);
+assert.equal((await reports(req(),{REPORT_RATE_LIMIT:{limit:async()=>({success:false})}},upstream)).status,429);
+assert.equal(calls,1,'Rejected inputs reached upstream');
+assert.equal((await reports(req(),{},async()=>new Response('',{status:503}))).status,502);
+assert.equal((await reports(req(),{},async()=>Response.json({id:'../../x'}))).status,502);
+const readReq=new Request('https://kundali.test/reports/Ab12Cd34');
+response=await reports(readReq,{},async(url)=>{assert.equal(url,'https://pastebin.arvind.eu.org/api/pastes/Ab12Cd34');return Response.json({content:generated.en});});
+assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy'),/^sandbox;/);assert.match(response.headers.get('content-security-policy'),/script-src 'none'/);assert.equal(response.headers.get('cache-control'),'no-store');
+assert.equal((await reports(readReq,{},async()=>new Response('',{status:404}))).status,404);
+assert.equal((await reports(readReq,{},async()=>Response.json({content:'not a report'}))).status,404);
+await assert.rejects(()=>boundedText(new Response('large'),2));
+assert.equal((await reports(req(),{},async()=>new Response(null,{status:302,headers:{Location:'https://evil.test/'}}))).status,502,'Upstream redirect must not be followed');
+assert.equal((await reports(readReq,{},async(u,init)=>{assert.equal(init.redirect,'manual');return new Response(null,{status:301,headers:{Location:'https://evil.test/'}});})).status,502,'Viewer must not follow redirects');
+assert.equal((await reports(new Request('https://kundali.test/reports/bad'),{},upstream)).status,404);
+assert.equal((await reports(new Request('https://kundali.test/reports/Ab12Cd34',{method:'HEAD'}),{},async()=>Response.json({content:generated.en}))).status,200);
+console.log('Report assertions passed: languages, redaction, escaping, size, consent, expiry, rate limit, upstream errors, isolated viewer.');
+if(process.env.REPORT_FIXTURES==='1'){
+ await mkdir('output/reports',{recursive:true});
+ for(const [lang,html] of Object.entries(generated))await writeFile(`output/reports/sample-${lang}.html`,html);
+ await writeFile('output/reports/sample-data.json',JSON.stringify(k));
+ console.log('Saved sample reports.');
+}
